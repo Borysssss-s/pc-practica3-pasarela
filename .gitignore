@@ -1,0 +1,12 @@
+﻿target/
+.classpath
+.project
+.settings/
+.metadata/
+logs/
+doc/
+*.mp4
+.DS_Store
+Thumbs.db
+src/main/resources/gateway.properties
+cert/*.pfx

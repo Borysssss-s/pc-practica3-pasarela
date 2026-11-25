@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="distributionMessage">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="serverId"			type="xs:int"/>
+				<xs:element name="serverIp"			type="xs:string"/>
+				<xs:element name="controlPort"		type="xs:int"/>
+				<xs:element name="timestamp"		type="xs:long"/>
+				<xs:element name="variables">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="variable" minOccurs="1" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="name"		type="xs:string"/>
+										<xs:element name="value"	type="xs:double"/>
+										<xs:element name="unit"		type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>	
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

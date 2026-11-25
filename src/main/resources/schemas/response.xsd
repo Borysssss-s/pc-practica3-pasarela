@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="controlResponse">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="serverId"			type="xs:int"/>
+				<xs:element name="timestamp"		type="xs:long"/>
+				<xs:element name="success"			type="xs:boolean"/>
+				<xs:element name="description"		type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
