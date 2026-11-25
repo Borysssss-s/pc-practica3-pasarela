@@ -11,9 +11,9 @@
 - [x] Probar que Server y Client de la P2 siguen funcionando
 
 ## 1. Conectar el almacén (modificar P2)
-- [ ] BroadcastReceiver: guardar cada mensaje en LatestValuesStore
-- [ ] Client: crear el almacén y arrancar/parar los hilos de la pasarela
-- [ ] GatewayConfig + gateway.properties (puertos, correo, bróker, topics)
+- [x] BroadcastReceiver: guardar cada mensaje en LatestValuesStore
+- [x] Client: crear el almacén y arrancar/parar los hilos de la pasarela
+- [x] GatewayConfig + gateway.properties (puertos, correo, bróker, topics)
 - [ ] ControlService (validar y enviar controles con ControlSender)
 
 ## 2. HTTP / HTTPS (solo lectura)

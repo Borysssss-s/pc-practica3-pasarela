@@ -1,0 +1,23 @@
+# HTTP / HTTPS
+http.port=8080
+https.port=8443
+https.keystore=cert/server.pfx
+https.keystore.password=
+
+# Servidores UDP (control)
+servers.host=127.0.0.1
+servers.control.baseport=9877
+
+# MQTT
+mqtt.broker=tcp://localhost:1883
+mqtt.prefix=ppc/meteo
+
+# Correo
+mail.protocol=imap
+mail.in.host=imap.gmail.com
+mail.in.port=993
+mail.out.host=smtp.gmail.com
+mail.out.port=587
+mail.user=
+mail.password=
+mail.poll.seconds=15
