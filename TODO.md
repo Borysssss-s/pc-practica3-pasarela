@@ -14,7 +14,7 @@
 - [x] BroadcastReceiver: guardar cada mensaje en LatestValuesStore
 - [x] Client: crear el almacén y arrancar/parar los hilos de la pasarela
 - [x] GatewayConfig + gateway.properties (puertos, correo, bróker, topics)
-- [ ] ControlService (validar y enviar controles con ControlSender)
+- [x] ControlService (validar y enviar controles con ControlSender)
 
 ## 2. HTTP / HTTPS (solo lectura)
 - [ ] HttpRequest y HttpResponse (desde Peticion/Respuesta de la P1)
