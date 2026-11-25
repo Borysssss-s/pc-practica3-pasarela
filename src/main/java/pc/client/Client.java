@@ -14,6 +14,8 @@ import pc.common.model.enums.EncodingType;
 import pc.common.serialization.xml.XMLParserConfig;
 import pc.common.serialization.xml.XMLParserType;
 
+import pc.gateway.LatestValuesStore;
+
 /**
  * Punto de entrada del cliente.
  * <p>
@@ -23,6 +25,9 @@ import pc.common.serialization.xml.XMLParserType;
  * <p>
  * Las tramas se muestran continuamente; al pulsar Enter se abre el menú y la
  * visualización se pausa hasta que termina la operación.
+ * <p>
+ * Además actúa como pasarela: guarda los últimos valores recibidos de cada
+ * estación en un {@link LatestValuesStore} para los accesos remotos.
  */
 public class Client {
 	
@@ -51,7 +56,9 @@ public class Client {
 		
 		String clientIp = InetAddress.getLocalHost().getHostAddress();
 		
-		BroadcastReceiver receiver = new BroadcastReceiver(clientId);
+		LatestValuesStore store = new LatestValuesStore();
+		
+		BroadcastReceiver receiver = new BroadcastReceiver(clientId, store);
 		receiver.setDaemon(true);
 		receiver.start();
 		

@@ -19,13 +19,16 @@ import pc.common.serialization.xml.XMLParserType;
 import pc.common.storage.MessageStore;
 import pc.common.validation.XMLValidator;
 
+import pc.gateway.LatestValuesStore;
+
 /**
  * Hilo del cliente que recibe las tramas de distribución enviadas por broadcast
  * por los servidores.
  * <p>
  * Por cada trama recibida: la guarda en la carpeta de trazas, la valida contra
  * {@code distribution.xsd} si viene en XML, la deserializa según la codificación
- * indicada en la cabecera y la muestra por consola.
+ * indicada en la cabecera, la guarda en el almacén de últimos valores de la
+ * pasarela y la muestra por consola.
  * <p>
  * El socket se enlaza con {@code SO_REUSEADDR} activado para que varios clientes
  * del mismo equipo puedan compartir el puerto de difusión.
@@ -56,6 +59,9 @@ public class BroadcastReceiver extends Thread {
 	/** Identificador del cliente (PID), usado para distinguir sus ficheros de traza. */
 	private final String clientId;
 	
+	/** Almacén de últimos valores de la pasarela, que se actualiza con cada trama válida. */
+	private final LatestValuesStore store;
+	
 	/** Cerrojo que protege la cola de pendientes y el estado de pausa. */
 	private final Object displayLock = new Object();
 	
@@ -72,10 +78,12 @@ public class BroadcastReceiver extends Thread {
 	 * Crea el receptor de tramas.
 	 *
 	 * @param clientId identificador del cliente, incluido en el nombre de los ficheros de traza
+	 * @param store    almacén de últimos valores en el que se guarda cada trama válida
 	 * @throws Exception si no se pueden cargar los esquemas XSD del validador
 	 */
-	public BroadcastReceiver(String clientId) throws Exception {
+	public BroadcastReceiver(String clientId, LatestValuesStore store) throws Exception {
 		this.clientId = clientId;
+		this.store = store;
 		this.validator = new XMLValidator();
 	}
 	
@@ -108,7 +116,8 @@ public class BroadcastReceiver extends Thread {
 	}
 	
 	/**
-	 * Procesa una trama recibida: la guarda, la valida si es XML, la deserializa y la muestra.
+	 * Procesa una trama recibida: la guarda, la valida si es XML, la deserializa,
+	 * actualiza el almacén de últimos valores y la muestra.
 	 * <p>
 	 * El parser XML se consulta antes de deserializar para que la etiqueta mostrada
 	 * corresponda al que se usó realmente, aunque el usuario lo cambie entretanto.
@@ -135,6 +144,8 @@ public class BroadcastReceiver extends Thread {
 			
 			MessageSerializer serializer = SerializerFactory.getSerializer(header.getEncoding());
 			DistributionMessage msg = (DistributionMessage) serializer.deserialize(payload, DistributionMessage.class);
+			
+			store.update(msg);
 			
 			display(format(msg, header.getEncoding(), parserUsed));
 			
