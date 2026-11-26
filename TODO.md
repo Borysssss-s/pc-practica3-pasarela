@@ -18,10 +18,10 @@
 
 ## 2. HTTP / HTTPS (solo lectura)
 - [x] HttpRequest y HttpResponse (desde Peticion/Respuesta de la P1)
-- [ ] ConnectionHandler (un hilo por conexión)
-- [ ] HttpGateway (puerto 8080)
-- [ ] HttpsGateway (puerto 8443, TLS)
-- [ ] Router
+- [x] ConnectionHandler (un hilo por conexión)
+- [x] HttpGateway (puerto 8080)
+- [x] HttpsGateway (puerto 8443, TLS)
+- [x] Router
 - [ ] HtmlPages: index.html (enlaces HTTP, REST y datos MQTT)
 - [ ] HtmlPages: mostrar_datos.html
 - [ ] Probar desde el navegador (HTTP y HTTPS)

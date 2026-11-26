@@ -13,8 +13,11 @@ import pc.common.model.enums.ControlType;
 import pc.common.model.enums.EncodingType;
 import pc.common.serialization.xml.XMLParserConfig;
 import pc.common.serialization.xml.XMLParserType;
-
+import pc.gateway.GatewayConfig;
 import pc.gateway.LatestValuesStore;
+import pc.gateway.http.HttpGateway;
+import pc.gateway.http.HttpsGateway;
+import pc.gateway.http.Router;
 
 /**
  * Punto de entrada del cliente.
@@ -38,7 +41,8 @@ public class Client {
 	
 	/**
 	 * Inicia el cliente: obtiene su identificador, arranca el receptor de tramas
-	 * y ejecuta el bucle del menú de control hasta que el usuario elige salir.
+	 * y los accesos HTTP y HTTPS de la pasarela, y ejecuta el bucle del menú de 
+	 * control hasta que el usuario elige salir.
 	 * <p>
 	 * El identificador es el PID del proceso, que distingue los ficheros de traza
 	 * cuando hay varios clientes en el mismo equipo. La visualización se reanuda en
@@ -61,6 +65,17 @@ public class Client {
 		BroadcastReceiver receiver = new BroadcastReceiver(clientId, store);
 		receiver.setDaemon(true);
 		receiver.start();
+		
+		GatewayConfig config = new GatewayConfig();
+		Router router = new Router(store);
+		
+		HttpGateway http = new HttpGateway(config.getHttpPort(), router);
+		http.setDaemon(true);
+		http.start();
+		
+		HttpsGateway https = new HttpsGateway(config.getHttpsPort(), router, config.getKeystorePath(), config.getKeystorePassword());
+		https.setDaemon(true);
+		https.start();
 		
 		ControlSender sender = new ControlSender(clientIp, EncodingType.XML, clientId);
 		Scanner scanner = new Scanner(System.in);
@@ -88,6 +103,8 @@ public class Client {
 			}
 			
 			if (exit) {
+				http.shutdown();
+				https.shutdown();
 				logger.info("Client shutting down.");
 				break;
 			}
