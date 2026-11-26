@@ -17,7 +17,7 @@
 - [x] ControlService (validar y enviar controles con ControlSender)
 
 ## 2. HTTP / HTTPS (solo lectura)
-- [ ] HttpRequest y HttpResponse (desde Peticion/Respuesta de la P1)
+- [x] HttpRequest y HttpResponse (desde Peticion/Respuesta de la P1)
 - [ ] ConnectionHandler (un hilo por conexión)
 - [ ] HttpGateway (puerto 8080)
 - [ ] HttpsGateway (puerto 8443, TLS)
