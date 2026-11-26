@@ -67,7 +67,7 @@ public class Client {
 		receiver.start();
 		
 		GatewayConfig config = new GatewayConfig();
-		Router router = new Router(store);
+		Router router = new Router(store, config);
 		
 		HttpGateway http = new HttpGateway(config.getHttpPort(), router);
 		http.setDaemon(true);

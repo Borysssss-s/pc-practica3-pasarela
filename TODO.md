@@ -22,9 +22,9 @@
 - [x] HttpGateway (puerto 8080)
 - [x] HttpsGateway (puerto 8443, TLS)
 - [x] Router
-- [ ] HtmlPages: index.html (enlaces HTTP, REST y datos MQTT)
-- [ ] HtmlPages: mostrar_datos.html
-- [ ] Probar desde el navegador (HTTP y HTTPS)
+- [x] HtmlPages: index.html (enlaces HTTP, REST y datos MQTT)
+- [x] HtmlPages: mostrar_datos.html
+- [x] Probar desde el navegador (HTTP y HTTPS)
 
 ## 3. API REST (lectura y escritura, solo JSON)
 - [ ] RestHandler: /apirest/muestra_valores
