@@ -13,11 +13,13 @@ import pc.common.model.enums.ControlType;
 import pc.common.model.enums.EncodingType;
 import pc.common.serialization.xml.XMLParserConfig;
 import pc.common.serialization.xml.XMLParserType;
+import pc.gateway.ControlService;
 import pc.gateway.GatewayConfig;
 import pc.gateway.LatestValuesStore;
 import pc.gateway.http.HttpGateway;
 import pc.gateway.http.HttpsGateway;
 import pc.gateway.http.Router;
+import pc.gateway.rest.RestHandler;
 
 /**
  * Punto de entrada del cliente.
@@ -41,7 +43,7 @@ public class Client {
 	
 	/**
 	 * Inicia el cliente: obtiene su identificador, arranca el receptor de tramas
-	 * y los accesos HTTP y HTTPS de la pasarela, y ejecuta el bucle del menú de 
+	 * y los accesos HTTP, HTTPS y REST de la pasarela, y ejecuta el bucle del menú de 
 	 * control hasta que el usuario elige salir.
 	 * <p>
 	 * El identificador es el PID del proceso, que distingue los ficheros de traza
@@ -67,7 +69,9 @@ public class Client {
 		receiver.start();
 		
 		GatewayConfig config = new GatewayConfig();
-		Router router = new Router(store, config);
+		ControlService control = new ControlService(config, clientIp, clientId);
+		RestHandler rest = new RestHandler(store, control);
+		Router router = new Router(store, config, rest);
 		
 		HttpGateway http = new HttpGateway(config.getHttpPort(), router);
 		http.setDaemon(true);

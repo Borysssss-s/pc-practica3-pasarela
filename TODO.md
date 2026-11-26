@@ -27,10 +27,10 @@
 - [x] Probar desde el navegador (HTTP y HTTPS)
 
 ## 3. API REST (lectura y escritura, solo JSON)
-- [ ] RestHandler: /apirest/muestra_valores
-- [ ] RestHandler: /apirest/cambia_parametro (freq, encoding, variable, unit)
-- [ ] Errores también en JSON
-- [ ] Probar desde el navegador
+- [x] RestHandler: /apirest/muestra_valores
+- [x] RestHandler: /apirest/cambia_parametro (freq, encoding, variable, unit)
+- [x] Errores también en JSON
+- [x] Probar desde el navegador
 
 ## 4. MQTT (lectura y escritura)
 - [ ] Instalar y arrancar Mosquitto en localhost

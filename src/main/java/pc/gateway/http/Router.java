@@ -2,12 +2,14 @@ package pc.gateway.http;
 
 import pc.gateway.GatewayConfig;
 import pc.gateway.LatestValuesStore;
+import pc.gateway.rest.RestHandler;
 
 /**
  * Decide qué respuesta corresponde a cada petición según su ruta.
  * <p>
- * Atiende la página índice y la de datos. La API REST se añadirá después.
- * Por HTTP/HTTPS el acceso es de solo lectura, por lo que solo se admite GET.
+ * Las rutas que empiezan por {@code /apirest/} se delegan en el {@link RestHandler},
+ * que responde siempre en JSON. El resto son las páginas HTML, de solo lectura,
+ * por lo que solo se admite GET.
  */
 public class Router {
 	
@@ -17,15 +19,20 @@ public class Router {
 	/** Configuración de la pasarela, usada en la página índice. */
 	private final GatewayConfig config;
 	
+	/** Manejador de la API REST. */
+	private final RestHandler rest;
+	
 	/**
 	 * Crea el enrutador.
 	 *
 	 * @param store  almacén de últimos valores
 	 * @param config configuración de la pasarela
+	 * @param rest   manejador de la API REST
 	 */
-	public Router(LatestValuesStore store, GatewayConfig config) {
+	public Router(LatestValuesStore store, GatewayConfig config, RestHandler rest) {
 		this.store = store;
 		this.config = config;
+		this.rest = rest;
 	}
 	
 	/**
@@ -35,11 +42,17 @@ public class Router {
 	 * @return respuesta a enviar
 	 */
 	public HttpResponse route(HttpRequest request) {
+		String path = request.getPath();
+		
+		if (path.startsWith(RestHandler.PREFIX)) {
+			return rest.handle(request);
+		}
+		
 		if (!"GET".equals(request.getMethod())) {
 			return HttpResponse.error(405, "Method Not Allowed");
 		}
 		
-		switch (request.getPath()) {
+		switch (path) {
 			case "/":
 			case "/index.html":
 				return HttpResponse.html(HtmlPages.index(config));
