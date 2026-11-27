@@ -34,11 +34,15 @@
 
 ## 4. MQTT (lectura y escritura)
 - [x] Instalar y arrancar Mosquitto en localhost
-- [ ] MqttTopics (prefijo propio, datos, control, estado)
-- [ ] MqttGateway: publicar datos como retained
-- [ ] MqttGateway: atender peticiones de control con QoS 1
-- [ ] requestId + topic de respuesta, id de cliente único
-- [ ] Probar con mosquitto_sub / mosquitto_pub
+- [x] MqttTopics (prefijo propio, datos, control, estado)
+- [x] MqttGateway: publicar datos como retained
+- [x] MqttGateway: atender peticiones de control con QoS 1
+- [x] requestId + topic de respuesta, id de cliente único
+- [x] Probar con mosquitto_sub / mosquitto_pub
+- [x] Mensaje de error "Invalid JSON" sin detalles internos de Gson
+- [x] MqttTopics: allData, isData y clientResponse
+- [ ] MqttConsoleClient: cliente MQTT de consola (datos + menú de peticiones)
+- [ ] Probar el cliente de consola (también los dos a la vez
 
 ## 5. Correo (solo lectura)
 - [ ] Cuenta de correo del servicio (contraseña de aplicación)

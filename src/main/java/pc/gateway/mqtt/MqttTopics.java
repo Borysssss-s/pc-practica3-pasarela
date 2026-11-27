@@ -101,6 +101,39 @@ public final class MqttTopics {
 		}
 	}
 	
+	/**
+	 * Filtro que abarca los topics de datos de todas las estaciones. También coincide
+	 * con los de control y estado, que el suscriptor debe descartar con {@link #isData(String)}.
+	 *
+	 * @return filtro {@code prefijo/+/+}
+	 */
+	public String allData() {
+		return prefix + "/+/+";
+	}
+	
+	/**
+	 * Indica si un topic es de datos de una estación, y no de control o estado.
+	 *
+	 * @param topic topic recibido
+	 * @return {@code true} si es un topic {@code prefijo/sN/variable}
+	 */
+	public boolean isData(String topic) {
+		return topic.startsWith(prefix + "/s")
+			   && !topic.endsWith("/control")
+			   && !topic.endsWith("/estado");
+	}
+	
+	/**
+	 * Topic de respuestas privado de un cliente. Tiene un nivel más que los de datos
+	 * para que no coincida con el filtro {@link #allData()}.
+	 *
+	 * @param clientId id MQTT del cliente
+	 * @return topic {@code prefijo/clientes/clientId/respuesta}
+	 */
+	public String clientResponse(String clientId) {
+		return prefix + "/clientes/" + clientId + "/respuesta";
+	}
+	
 	public String getPrefix() {
 		return prefix;
 	}
