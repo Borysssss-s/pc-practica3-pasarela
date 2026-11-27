@@ -41,8 +41,8 @@
 - [x] Probar con mosquitto_sub / mosquitto_pub
 - [x] Mensaje de error "Invalid JSON" sin detalles internos de Gson
 - [x] MqttTopics: allData, isData y clientResponse
-- [ ] MqttConsoleClient: cliente MQTT de consola (datos + menú de peticiones)
-- [ ] Probar el cliente de consola (también los dos a la vez
+- [x] MqttConsoleClient: cliente MQTT de consola (datos + menú de peticiones)
+- [x] Probar el cliente de consola (también los dos a la vez
 
 ## 5. Correo (solo lectura)
 - [ ] Cuenta de correo del servicio (contraseña de aplicación)
