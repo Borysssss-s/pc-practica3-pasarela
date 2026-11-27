@@ -33,7 +33,7 @@
 - [x] Probar desde el navegador
 
 ## 4. MQTT (lectura y escritura)
-- [ ] Instalar y arrancar Mosquitto en localhost
+- [x] Instalar y arrancar Mosquitto en localhost
 - [ ] MqttTopics (prefijo propio, datos, control, estado)
 - [ ] MqttGateway: publicar datos como retained
 - [ ] MqttGateway: atender peticiones de control con QoS 1

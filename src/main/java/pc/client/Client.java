@@ -19,6 +19,7 @@ import pc.gateway.LatestValuesStore;
 import pc.gateway.http.HttpGateway;
 import pc.gateway.http.HttpsGateway;
 import pc.gateway.http.Router;
+import pc.gateway.mqtt.MqttGateway;
 import pc.gateway.rest.RestHandler;
 
 /**
@@ -81,6 +82,10 @@ public class Client {
 		https.setDaemon(true);
 		https.start();
 		
+		MqttGateway mqtt = new MqttGateway(config, control, store, clientId);
+		mqtt.start();
+		store.addListener(mqtt);
+		
 		ControlSender sender = new ControlSender(clientIp, EncodingType.XML, clientId);
 		Scanner scanner = new Scanner(System.in);
 		
@@ -109,6 +114,7 @@ public class Client {
 			if (exit) {
 				http.shutdown();
 				https.shutdown();
+				mqtt.stop();
 				logger.info("Client shutting down.");
 				break;
 			}
