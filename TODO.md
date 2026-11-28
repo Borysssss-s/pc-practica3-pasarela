@@ -46,11 +46,11 @@
 
 ## 5. Correo (solo lectura)
 - [x] Cuenta de correo del servicio (contraseña de aplicación)
-- [ ] MailRequest: formato de la petición en el asunto
-- [ ] MailReader: POP3 o IMAP, no procesar dos veces el mismo mensaje
-- [ ] Distinguir peticiones de respuestas (una o dos direcciones)
-- [ ] MailSender: MIME multiparte (texto + un adjunto JSON/XML por estación)
-- [ ] MailGateway: hilo que revisa el buzón periódicamente
+- [x] MailRequest: formato de la petición en el asunto
+- [x] MailReader: POP3 o IMAP, no procesar dos veces el mismo mensaje
+- [x] Distinguir peticiones de respuestas (una o dos direcciones)
+- [x] MailSender: MIME multiparte (texto + un adjunto JSON/XML por estación)
+- [x] MailGateway: hilo que revisa el buzón periódicamente
 - [ ] Probar enviando un correo real
 
 ## 6. Pruebas generales

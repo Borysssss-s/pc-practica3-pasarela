@@ -72,6 +72,13 @@ public final class HtmlPages {
 		sb.append(row("<code>" + prefix + "/sN/estado</code>", "Respuestas y estado"));
 		sb.append("</table>");
 
+		sb.append("<h2>Correo (solo lectura)</h2>");
+		sb.append("<p>Enviar un correo a <code>").append(escape(config.getMailUser()))
+		  .append("</code> con el asunto:</p><ul>");
+		sb.append("<li><code>PPC-METEO PETICION muestra_valores</code>: todas las estaciones</li>");
+		sb.append("<li><code>PPC-METEO PETICION muestra_valores N</code>: solo la estación N</li>");
+		sb.append("</ul>");
+		
 		sb.append(footer());
 		return sb.toString();
 	}

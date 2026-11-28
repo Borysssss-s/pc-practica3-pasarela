@@ -19,6 +19,7 @@ import pc.gateway.LatestValuesStore;
 import pc.gateway.http.HttpGateway;
 import pc.gateway.http.HttpsGateway;
 import pc.gateway.http.Router;
+import pc.gateway.mail.MailGateway;
 import pc.gateway.mqtt.MqttGateway;
 import pc.gateway.rest.RestHandler;
 
@@ -86,6 +87,10 @@ public class Client {
 		mqtt.start();
 		store.addListener(mqtt);
 		
+		MailGateway mail = new MailGateway(config, store);
+		mail.setDaemon(true);
+		mail.start();
+		
 		ControlSender sender = new ControlSender(clientIp, EncodingType.XML, clientId);
 		Scanner scanner = new Scanner(System.in);
 		
@@ -115,6 +120,7 @@ public class Client {
 				http.shutdown();
 				https.shutdown();
 				mqtt.stop();
+				mail.shutdown();
 				logger.info("Client shutting down.");
 				break;
 			}
