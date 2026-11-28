@@ -45,7 +45,7 @@
 - [x] Probar el cliente de consola (también los dos a la vez
 
 ## 5. Correo (solo lectura)
-- [ ] Cuenta de correo del servicio (contraseña de aplicación)
+- [x] Cuenta de correo del servicio (contraseña de aplicación)
 - [ ] MailRequest: formato de la petición en el asunto
 - [ ] MailReader: POP3 o IMAP, no procesar dos veces el mismo mensaje
 - [ ] Distinguir peticiones de respuestas (una o dos direcciones)
