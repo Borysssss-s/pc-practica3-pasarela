@@ -72,6 +72,17 @@ public final class HtmlPages {
 		sb.append("<tr><td>PUT</td><td><code>/apirest/estaciones/N</code></td>"
 				+ "<td>Cambia parámetros; cuerpo JSON, p. ej. <code>{\"freq\":2}</code></td></tr>");
 		sb.append("</table>");
+		
+		String jaxrs = "http://localhost:" + config.getJaxrsPort() + "/jaxrs";
+		sb.append("<h2>Servicio JAX-RS / Jersey (lectura y escritura, JSON)</h2>");
+		sb.append("<p>La misma API orientada a recursos, implementada con JAX-RS en otro puerto:</p>");
+		sb.append("<table><tr><th>Método</th><th>URL</th></tr>");
+		sb.append("<tr><td>GET</td><td><a href=\"").append(jaxrs).append("/estaciones\">")
+		  .append(jaxrs).append("/estaciones</a></td></tr>");
+		sb.append("<tr><td>GET</td><td><a href=\"").append(jaxrs).append("/estaciones/1\">")
+		  .append(jaxrs).append("/estaciones/N</a></td></tr>");
+		sb.append("<tr><td>PUT</td><td><code>").append(jaxrs).append("/estaciones/N</code></td></tr>");
+		sb.append("</table>");
 
 		sb.append("<h2>MQTT (lectura y escritura, JSON)</h2>");
 		sb.append("<p>Bróker: <code>").append(escape(config.getMqttBroker())).append("</code></p>");

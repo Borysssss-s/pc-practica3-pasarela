@@ -92,6 +92,10 @@ public class GatewayConfig {
 		return get("https.keystore.password", "");
 	}
 	
+	public int getJaxrsPort() {
+		return getInt("jaxrs.port", 8090);
+	}
+	
 	// Servidores UDP
 	
 	public String getServersHost() {

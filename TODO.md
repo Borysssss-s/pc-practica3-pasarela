@@ -61,7 +61,7 @@
 ## 7. Opcionales (decidir)
 - [x] POP3 e IMAP configurables
 - [x] REST con métodos HTTP adecuados (GET / POST / PUT)
-- [ ] Servicio JAX-RS / Jersey en otro puerto
+- [x] Servicio JAX-RS / Jersey en otro puerto
 - [x] MQTT con usuario/contraseña y TLS
 
 ## 8. Entrega

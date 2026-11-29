@@ -26,3 +26,6 @@ mail.out.port=587
 mail.user=
 mail.password=
 mail.poll.seconds=15
+
+# JAX-RS
+jaxrs.port=8090

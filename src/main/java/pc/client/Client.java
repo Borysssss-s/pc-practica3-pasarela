@@ -19,6 +19,7 @@ import pc.gateway.LatestValuesStore;
 import pc.gateway.http.HttpGateway;
 import pc.gateway.http.HttpsGateway;
 import pc.gateway.http.Router;
+import pc.gateway.jaxrs.JerseyGateway;
 import pc.gateway.mail.MailGateway;
 import pc.gateway.mqtt.MqttGateway;
 import pc.gateway.rest.RestHandler;
@@ -83,6 +84,9 @@ public class Client {
 		https.setDaemon(true);
 		https.start();
 		
+		JerseyGateway jaxrs = new JerseyGateway(config.getJaxrsPort(), store, control);
+		jaxrs.start();
+		
 		MqttGateway mqtt = new MqttGateway(config, control, store, clientId);
 		mqtt.start();
 		store.addListener(mqtt);
@@ -119,6 +123,7 @@ public class Client {
 			if (exit) {
 				http.shutdown();
 				https.shutdown();
+				jaxrs.stop();
 				mqtt.stop();
 				mail.shutdown();
 				logger.info("Client shutting down.");
