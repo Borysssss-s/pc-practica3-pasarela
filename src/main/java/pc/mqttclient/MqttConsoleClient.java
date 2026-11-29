@@ -1,6 +1,8 @@
 package pc.mqttclient;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -25,6 +27,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import pc.gateway.GatewayConfig;
+import pc.gateway.mqtt.MqttSecurity;
 import pc.gateway.mqtt.MqttTopics;
 
 /**
@@ -61,6 +64,18 @@ public class MqttConsoleClient implements MqttCallback {
 	/** Cliente MQTT de Paho. */
 	private final MqttClient client;
 	
+	/** URL del bróker. */
+	private final String brokerUrl;
+	
+	/** Usuario del cliente en el bróker, o vacío si no hay autenticación. */
+	private final String user;
+	
+	/** Contraseña del cliente en el bróker. */
+	private final String password;
+	
+	/** Certificado de la CA para la conexión TLS. */
+	private final String caPath;
+	
 	/** Peticiones enviadas que esperan respuesta, indexadas por requestId. */
 	private final Map<String, CompletableFuture<JsonObject>> pending = new ConcurrentHashMap<>();
 	
@@ -72,12 +87,19 @@ public class MqttConsoleClient implements MqttCallback {
 	 *
 	 * @param brokerUrl URL del bróker
 	 * @param prefix    prefijo de los topics
+	 * @param user      usuario, o cadena vacía si el bróker no pide autenticación
+	 * @param password  contraseña del usuario
+	 * @param caPath    certificado de la CA, usado si la conexión es TLS
 	 * @throws MqttException si la URL del bróker no es válida
 	 */
-	public MqttConsoleClient(String brokerUrl, String prefix) throws MqttException {
+	public MqttConsoleClient(String brokerUrl, String prefix, String user, String password, String caPath) throws MqttException {
 		this.topics = new MqttTopics(prefix);
 		this.clientId = "consola-" + shortId();
 		this.responseTopic = topics.clientResponse(clientId);
+		this.brokerUrl = brokerUrl;
+		this.user = user;
+		this.password = password;
+		this.caPath = caPath;
 		this.client = new MqttClient(brokerUrl, clientId, new MemoryPersistence());
 		this.client.setCallback(this);
 	}
@@ -85,12 +107,15 @@ public class MqttConsoleClient implements MqttCallback {
 	/**
 	 * Se conecta al bróker y se suscribe a los datos y a su topic de respuestas.
 	 *
-	 * @throws MqttException si no se puede conectar o suscribir
+	 * @throws MqttException            si no se puede conectar o suscribir
+	 * @throws GeneralSecurityException si no se puede preparar la conexión TLS
+	 * @throws IOException              si no se puede leer el certificado de la CA
 	 */
-	public void connect() throws MqttException {
+	public void connect() throws MqttException, GeneralSecurityException, IOException {
 		MqttConnectOptions options = new MqttConnectOptions();
 		options.setCleanSession(true);
 		options.setConnectionTimeout(5);
+		MqttSecurity.configure(options, brokerUrl, user, password, caPath);
 		client.connect(options);
 		
 		client.subscribe(new String[] {topics.allData(), responseTopic}, new int[] {QOS_DATA, QOS_CONTROL});
@@ -256,11 +281,14 @@ public class MqttConsoleClient implements MqttCallback {
 		
 		MqttConsoleClient mqtt;
 		try {
-			mqtt = new MqttConsoleClient(config.getMqttBroker(), config.getMqttPrefix());
+			mqtt = new MqttConsoleClient(config.getMqttBroker(), config.getMqttPrefix(),
+					                     config.getMqttClientUser(), config.getMqttClientPassword(),
+					                     config.getMqttCa());
 			mqtt.connect();
 			
-		} catch (MqttException e) {
-			System.out.println("Could not connect to " + config.getMqttBroker() + ": " + e.getMessage());
+		} catch (MqttException | GeneralSecurityException | IOException e) {
+			System.out.println("Could not connect to " + config.getMqttBroker() + ": " + e.getMessage()
+			+ (e.getCause() != null ? " (" + e.getCause() + ")" : ""));
 			return;
 		}
 		

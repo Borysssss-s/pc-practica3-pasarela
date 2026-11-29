@@ -82,6 +82,10 @@ public final class HtmlPages {
 		sb.append(row("<code>" + prefix + "/sN/estado</code>", "Respuestas y estado"));
 		sb.append(row("<code>" + prefix + "/clientes/&lt;id&gt;/respuesta</code>", "Respuestas privadas de cada cliente"));
 		sb.append("</table>");
+		
+		if (!config.getMqttUser().isEmpty()) {
+			sb.append("<p>Conexión con TLS y usuario/contraseña.</p>");
+		}
 
 		sb.append("<h2>Correo (solo lectura)</h2>");
 		sb.append("<p>Enviar un correo a <code>").append(escape(config.getMailUser()))

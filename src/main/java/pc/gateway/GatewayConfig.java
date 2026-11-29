@@ -112,6 +112,26 @@ public class GatewayConfig {
 		return get("mqtt.prefix", "ppc/meteo");
 	}
 	
+	public String getMqttCa() {
+		return get("mqtt.ca", "cert/cacert.pem");
+	}
+	
+	public String getMqttUser() {
+		return get("mqtt.user", "");
+	}
+	
+	public String getMqttPassword() {
+		return get("mqtt.password", "");
+	}
+	
+	public String getMqttClientUser() {
+		return get("mqtt.client.user", "");
+	}
+	
+	public String getMqttClientPassword() {
+		return get("mqtt.client.password", "");
+	}
+	
 	// Correo
 	
 	public String getMailProtocol() {

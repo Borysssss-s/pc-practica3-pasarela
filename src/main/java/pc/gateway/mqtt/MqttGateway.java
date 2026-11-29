@@ -1,6 +1,8 @@
 package pc.gateway.mqtt;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -66,6 +68,15 @@ public class MqttGateway implements DataListener, MqttCallbackExtended {
 	/** Identificador único de la pasarela en el bróker. */
 	private final String mqttClientId;
 	
+	/** Usuario de la pasarela en el bróker, o vacío si no hay autenticación. */
+	private final String user;
+	
+	/** Contraseña de la pasarela en el bróker. */
+	private final String password;
+	
+	/** Certificado de la CA para la conexión TLS. */
+	private final String caPath;
+	
 	/** Generador de topics. */
 	private final MqttTopics topics;
 	
@@ -88,7 +99,7 @@ public class MqttGateway implements DataListener, MqttCallbackExtended {
 	/**
 	 * Crea la pasarela MQTT.
 	 *
-	 * @param config   configuración de la pasarela (bróker y prefijo)
+	 * @param config   configuración de la pasarela (bróker, prefijo, credenciales y CA)
 	 * @param control  servicio de control de los servidores
 	 * @param store    almacén de últimos valores
 	 * @param clientId identificador del cliente, usado para formar el id MQTT único
@@ -99,6 +110,9 @@ public class MqttGateway implements DataListener, MqttCallbackExtended {
 		this.mqttClientId = "pasarela-" + clientId;
 		this.control = control;
 		this.store = store;
+		this.user = config.getMqttUser();
+		this.password = config.getMqttPassword();
+		this.caPath = config.getMqttCa();
 	}
 	
 	/**
@@ -115,9 +129,11 @@ public class MqttGateway implements DataListener, MqttCallbackExtended {
 			options.setAutomaticReconnect(true);
 			options.setConnectionTimeout(5);
 			
+			MqttSecurity.configure(options, brokerUrl, user, password, caPath);
+			
 			client.connect(options);
 			
-		} catch (MqttException e) {
+		} catch (MqttException | GeneralSecurityException | IOException e) {
 			LOGGER.warning("[MQTT] Could not connect to " + brokerUrl + ": " + e.getMessage() + ". MQTT access disabled");
 		}
 	}

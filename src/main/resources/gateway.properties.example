@@ -9,8 +9,13 @@ servers.host=127.0.0.1
 servers.control.baseport=9877
 
 # MQTT
-mqtt.broker=tcp://localhost:1883
+mqtt.broker=ssl://localhost:8883
 mqtt.prefix=ppc/meteo
+mqtt.ca=cert/cacert.pem
+mqtt.user=pasarela
+mqtt.password=
+mqtt.client.user=cliente
+mqtt.client.password=
 
 # Correo
 mail.protocol=imap

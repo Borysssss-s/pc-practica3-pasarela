@@ -62,7 +62,7 @@
 - [x] POP3 e IMAP configurables
 - [x] REST con métodos HTTP adecuados (GET / POST / PUT)
 - [ ] Servicio JAX-RS / Jersey en otro puerto
-- [ ] MQTT con usuario/contraseña y TLS
+- [x] MQTT con usuario/contraseña y TLS
 
 ## 8. Entrega
 - [ ] Javadoc de las clases nuevas y modificadas
