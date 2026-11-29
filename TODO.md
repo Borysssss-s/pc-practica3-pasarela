@@ -51,7 +51,7 @@
 - [x] Distinguir peticiones de respuestas (una o dos direcciones)
 - [x] MailSender: MIME multiparte (texto + un adjunto JSON/XML por estación)
 - [x] MailGateway: hilo que revisa el buzón periódicamente
-- [ ] Probar enviando un correo real
+- [x] Probar enviando un correo real
 
 ## 6. Pruebas generales
 - [ ] Tres servidores + pasarela + todos los accesos a la vez
