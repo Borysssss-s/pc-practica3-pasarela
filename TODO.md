@@ -59,7 +59,7 @@
 - [ ] Generar logs
 
 ## 7. Opcionales (decidir)
-- [ ] POP3 e IMAP configurables
+- [x] POP3 e IMAP configurables
 - [ ] REST con métodos HTTP adecuados (GET / POST / PUT)
 - [ ] Servicio JAX-RS / Jersey en otro puerto
 - [ ] MQTT con usuario/contraseña y TLS
