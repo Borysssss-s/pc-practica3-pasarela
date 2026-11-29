@@ -37,7 +37,7 @@ public final class HtmlPages {
 	/**
 	 * Genera la página índice con los puntos de acceso a todos los servicios.
 	 *
-	 * @param config configuración de la pasarela, de la que se toman puertos y bróker
+	 * @param config configuración de la pasarela, de la que se toman puertos, bróker y correo
 	 * @return código HTML de la página
 	 */
 	public static String index(GatewayConfig config) {
@@ -55,13 +55,23 @@ public final class HtmlPages {
 		sb.append(link(https + "/mostrar_datos.html"));
 		sb.append("</ul>");
 
-		sb.append("<h2>API REST (lectura y escritura, JSON)</h2><ul>");
+		sb.append("<h2>API REST (lectura y escritura, JSON)</h2>");
+		sb.append("<p>Endpoints del enunciado:</p><ul>");
 		sb.append(link(http + "/apirest/muestra_valores"));
 		sb.append(link(http + "/apirest/cambia_parametro?srv=1&freq=2"));
 		sb.append(link(http + "/apirest/cambia_parametro?srv=1&encoding=JSON"));
 		sb.append(link(http + "/apirest/cambia_parametro?srv=1&variable=temperatura&unit=degF"));
 		sb.append(link(http + "/apirest/cambia_parametro?srv=1&toggle"));
 		sb.append("</ul>");
+		sb.append("<p>Endpoints orientados a recursos:</p>");
+		sb.append("<table><tr><th>Método</th><th>URL</th><th>Uso</th></tr>");
+		sb.append("<tr><td>GET</td><td><a href=\"/apirest/estaciones\">/apirest/estaciones</a></td>"
+				+ "<td>Datos de todas las estaciones</td></tr>");
+		sb.append("<tr><td>GET</td><td><a href=\"/apirest/estaciones/1\">/apirest/estaciones/N</a></td>"
+				+ "<td>Datos de la estación N</td></tr>");
+		sb.append("<tr><td>PUT</td><td><code>/apirest/estaciones/N</code></td>"
+				+ "<td>Cambia parámetros; cuerpo JSON, p. ej. <code>{\"freq\":2}</code></td></tr>");
+		sb.append("</table>");
 
 		sb.append("<h2>MQTT (lectura y escritura, JSON)</h2>");
 		sb.append("<p>Bróker: <code>").append(escape(config.getMqttBroker())).append("</code></p>");
@@ -70,6 +80,7 @@ public final class HtmlPages {
 		sb.append(row("<code>" + prefix + "/sN/&lt;variable&gt;</code>", "Una variable concreta (retenido)"));
 		sb.append(row("<code>" + prefix + "/sN/control</code>", "Peticiones de control"));
 		sb.append(row("<code>" + prefix + "/sN/estado</code>", "Respuestas y estado"));
+		sb.append(row("<code>" + prefix + "/clientes/&lt;id&gt;/respuesta</code>", "Respuestas privadas de cada cliente"));
 		sb.append("</table>");
 
 		sb.append("<h2>Correo (solo lectura)</h2>");
