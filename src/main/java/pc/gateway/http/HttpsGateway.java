@@ -60,6 +60,11 @@ public class HttpsGateway extends HttpGateway {
 		return ctx.getServerSocketFactory().createServerSocket(port);
 	}
 	
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return {@code "HTTPS"}
+	 */
 	@Override
 	protected String getProtocol() {
 		return "HTTPS";

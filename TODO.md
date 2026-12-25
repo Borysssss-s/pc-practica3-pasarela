@@ -54,9 +54,9 @@
 - [x] Probar enviando un correo real
 
 ## 6. Pruebas generales
-- [ ] Tres servidores + pasarela + todos los accesos a la vez
-- [ ] Cambio de parámetros por REST y MQTT reflejado en HTTP y correo
-- [ ] Generar logs
+- [x] Tres servidores + pasarela + todos los accesos a la vez
+- [x] Cambio de parámetros por REST y MQTT reflejado en HTTP y correo
+- [x] Generar logs
 
 ## 7. Opcionales (decidir)
 - [x] POP3 e IMAP configurables
@@ -65,8 +65,8 @@
 - [x] MQTT con usuario/contraseña y TLS
 
 ## 8. Entrega
-- [ ] Javadoc de las clases nuevas y modificadas
-- [ ] Memoria (formato P1/P2)
+- [x] Javadoc de las clases nuevas y modificadas
+- [x] Memoria (formato P1/P2)
 - [ ] Vídeo
 - [ ] Zip: doc/, logs/, src/, pom.xml (+ cert/server.pfx a mano)
 

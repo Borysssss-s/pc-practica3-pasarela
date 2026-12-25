@@ -156,6 +156,11 @@ public class MailReader {
 		return count;
 	}
 	
+	/**
+	 * Devuelve el protocolo de lectura configurado.
+	 *
+	 * @return {@code imap} o {@code pop3}
+	 */
 	public String getProtocol() {
 		return protocol;
 	}

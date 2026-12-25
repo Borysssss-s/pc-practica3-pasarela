@@ -133,13 +133,16 @@ public class MqttConsoleClient implements MqttCallback {
 			client.close();
 			
 		} catch (MqttException e) {
-			
+			// Se ignora: el cliente se está cerrando
 		}
 	}
 	
 	/**
 	 * Clasifica cada mensaje recibido: las respuestas completan la petición pendiente
 	 * y los datos se muestran por consola. Los de control y estado se ignoran.
+	 *
+	 * @param topic   topic en el que ha llegado
+	 * @param message contenido en JSON
 	 */
 	@Override
 	public void messageArrived(String topic, MqttMessage message) {
@@ -153,14 +156,23 @@ public class MqttConsoleClient implements MqttCallback {
 		}
 	}
 	
+	/**
+	 * Avisa de que se ha perdido la conexión con el bróker.
+	 *
+	 * @param cause motivo de la desconexión
+	 */
 	@Override
 	public void connectionLost(Throwable cause) {
 		System.out.println("\nConnection to broker lost: " + cause.getMessage() + ". Restart the client.");
 	}
 	
+	/**
+	 * No se usa: las respuestas ya confirman que la petición ha llegado.
+	 *
+	 * @param token publicación entregada
+	 */
 	@Override
 	public void deliveryComplete(IMqttDeliveryToken token) {
-		// Not needed
 	}
 	
 	/**
@@ -256,10 +268,19 @@ public class MqttConsoleClient implements MqttCallback {
 		return UUID.randomUUID().toString().substring(0, 8);
 	}
 	
+	/**
+	 * @return id MQTT con el que se ha conectado el cliente
+	 */
 	public String getClientId() {
 		return clientId;
 	}
 	
+	/**
+	 * Activa o desactiva la impresión de los datos recibidos, para que no
+	 * se mezclen con el menú.
+	 *
+	 * @param showData {@code true} para mostrar los datos
+	 */
 	public void setShowData(boolean showData) {
 		this.showData = showData;
 	}
@@ -403,7 +424,7 @@ public class MqttConsoleClient implements MqttCallback {
 			}
 		
 		} catch (NumberFormatException e) {
-			
+			// Se trata igual que un id fuera de rango
 		}
 		
 		System.out.println("Invalid server ID. Cancelled.");

@@ -134,6 +134,9 @@ public final class MqttTopics {
 		return prefix + "/clientes/" + clientId + "/respuesta";
 	}
 	
+	/**
+	 * @return prefijo común de todos los topics
+	 */
 	public String getPrefix() {
 		return prefix;
 	}

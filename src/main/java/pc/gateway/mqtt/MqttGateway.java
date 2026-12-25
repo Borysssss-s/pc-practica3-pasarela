@@ -152,13 +152,16 @@ public class MqttGateway implements DataListener, MqttCallbackExtended {
 				client.close();
 			}
 		} catch (MqttException e) {
-			
+			// Se ignora: la pasarela se está cerrando
 		}
 	}
 	
 	/**
 	 * Al conectar o reconectar, se suscribe al topic de peticiones. La suscripción
 	 * se hace en el hilo de peticiones para no bloquear el hilo de Paho.
+	 *
+	 * @param reconnect {@code true} si es una reconexión automática
+	 * @param serverURI dirección del bróker
 	 */
 	@Override
 	public void connectComplete(boolean reconnect, String serverURI) {
@@ -173,14 +176,24 @@ public class MqttGateway implements DataListener, MqttCallbackExtended {
 		});
 	}
 	
+	/**
+	 * Avisa de que se ha perdido la conexión. Paho reconecta solo y, al volver,
+	 * {@link #connectComplete(boolean, String)} renueva la suscripción.
+	 *
+	 * @param cause motivo de la desconexión
+	 */
 	@Override
 	public void connectionLost(Throwable cause) {
 		LOGGER.warning("[MQTT] Connection lost (" + cause.getMessage() + "), reconnecting...");
 	}
 	
+	/**
+	 * No se usa: la pasarela no necesita saber cuándo se ha entregado cada publicación.
+	 *
+	 * @param token publicación entregada
+	 */
 	@Override
 	public void deliveryComplete(IMqttDeliveryToken token) {
-		// Not needed
 	}
 	
 	/**
@@ -209,6 +222,9 @@ public class MqttGateway implements DataListener, MqttCallbackExtended {
 	/**
 	 * Recibe una petición y la encola para procesarla en el hilo de peticiones.
 	 * Las peticiones retenidas se ignoran, porque se volverían a ejecutar en cada conexión.
+	 *
+	 * @param topic   topic de control en el que ha llegado
+	 * @param message petición en JSON
 	 */
 	@Override
 	public void messageArrived(String topic, MqttMessage message) {

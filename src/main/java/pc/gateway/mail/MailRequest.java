@@ -87,10 +87,16 @@ public final class MailRequest {
 		return TAG + " " + RESPONSE + " " + op;
 	}
 	
+	/**
+	 * @return operación pedida en el asunto
+	 */
 	public String getOp() {
 		return op;
 	}
 	
+	/**
+	 * @return id del servidor pedido, o {@link #ALL_STATIONS} si se piden todas
+	 */
 	public int getServerId() {
 		return serverId;
 	}

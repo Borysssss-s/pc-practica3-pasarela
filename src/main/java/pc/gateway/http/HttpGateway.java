@@ -92,7 +92,7 @@ public class HttpGateway extends Thread {
 				serverSocket.close();
 			}
 		} catch (IOException e) {
-			
+			// Se ignora: la pasarela se está cerrando
 		}
 	}
 }

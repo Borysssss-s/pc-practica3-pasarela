@@ -80,7 +80,7 @@ public class ConnectionHandler implements Runnable {
 				socket.close();
 				
 			} catch (IOException e) {
-				
+				// Se ignora: la conexión ya ha terminado
 			}
 		}
 	}
