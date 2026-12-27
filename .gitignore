@@ -10,3 +10,4 @@ doc/
 Thumbs.db
 src/main/resources/gateway.properties
 cert/*.pfx
+mosquitto/
