@@ -6,13 +6,6 @@
 
 Acceso por **HTTP/HTTPS**, **API REST**, **JAX-RS**, **correo electrónico** y **MQTT** a los datos de tres estaciones que difunden por broadcast, con control remoto de cada una.
 
-![Java](https://img.shields.io/badge/Java-8%2B-ED8B00?logo=openjdk&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-3-C71A36?logo=apachemaven&logoColor=white)
-![MQTT](https://img.shields.io/badge/MQTT-Paho%201.2.5-660066?logo=mqtt&logoColor=white)
-![Mosquitto](https://img.shields.io/badge/Mosquitto-2.x%20TLS-3C5280?logo=eclipsemosquitto&logoColor=white)
-![Jersey](https://img.shields.io/badge/JAX--RS-Jersey%202.41-2E7D32)
-![JavaMail](https://img.shields.io/badge/JavaMail-IMAP%20%7C%20POP3%20%7C%20SMTP-EA4335?logo=gmail&logoColor=white)
-![TLS](https://img.shields.io/badge/TLS-1.2-555555?logo=letsencrypt&logoColor=white)
 
 *Práctica 3 · Programación para las Comunicaciones · Grado en Ingeniería Informática*
 
