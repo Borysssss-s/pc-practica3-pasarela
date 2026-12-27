@@ -469,8 +469,6 @@ src/main/resources
 
 Desarrollado por **Boryslav Tkachuk** como práctica 3 de *Programación para las Comunicaciones*, sobre el sistema distribuido de la práctica 2.
 
-Para el diseño, la implementación, la depuración, las pruebas y los diagramas he contado con la ayuda de **Claude (Anthropic)** como asistente. Todo el código se ha revisado, integrado y probado de forma manual.
-
 <div align="center">
 <br/>
 
